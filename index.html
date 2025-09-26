@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <textarea id="textinho"></textarea>
+
+    <script type="module">
+        import {Stack} from "./stack/stack.js"
+
+        const textinho = document.getElementById("textinho");
+        const undoStack = new Stack();
+        textinho.addEventListener("input", () => {
+            const ultimaLetra = textinho.value.slice(-1);
+            undoStack.push(ultimaLetra);
+        });
+
+        function undo(params) {
+            textinho.value = textinho.value.slice(0, -1);
+            textinho.dispatchEvent(new Event("input"));
+            return undoStack.pop();
+        }
+        
+        function redo(redo) {
+            console.log("redo");
+            
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if(event.ctrlKey && event.key === 'z') {
+                event.preventDefault();
+                console.log(undo());
+            } else if (event.ctrlKey && event.key === 'y') {
+                event.preventDefault();
+                redo();
+            }
+        })
+    </script>
+</body>
+</html>
